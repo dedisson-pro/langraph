@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>LangGraph - Guide Complet</title>
+<style>
+body{font-family:Arial;margin:0;background:#0f172a;color:#e2e8f0}
+header{background:#1e293b;padding:20px;text-align:center}
+h1{color:#38bdf8;margin:0}
+section{padding:30px;max-width:1100px;margin:auto}
+h2,h3{color:#38bdf8}
+.card{background:#1e293b;padding:20px;margin:15px 0;border-radius:10px}
+pre{background:#020617;padding:15px;border-radius:8px;color:#22c55e;white-space:pre-wrap;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #334155;padding:10px}
+footer{text-align:center;padding:20px;background:#020617;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>LangGraph</h1>
+<p>Guide complet pour maîtriser les agents IA en graphe</p>
+</header>
+
+<section>
+
+<h2>1. Définition : Qu'est-ce que LangGraph ?</h2>
+<div class="card">
+<p>LangGraph est une bibliothèque open-source qui fait partie de l'écosystème LangChain, spécialement conçue pour construire des applications d'IA d'état (stateful), multi-agents et à flux complexes en utilisant une architecture en graphe .</p>
+<p>Pour faire simple : alors que LangChain construit des chaînes linéaires (A → B → C), LangGraph construit des graphes où les agents peuvent faire des boucles, prendre des décisions conditionnelles, et même revenir en arrière. C'est la différence entre suivre une recette de cuisine et naviguer sur un réseau routier avec des carrefours.</p>
+<p>💡 Analogie : un agent IA devient un livreur qui peut adapter son trajet en temps réel.</p>
+</div>
+
+<h3>Architecture en trois couches</h3>
+<table>
+<tr><th>Couche</th><th>Rôle</th></tr>
+<tr><td>Couche graphe</td><td>Définit la structure du workflow (nœuds et arêtes)</td></tr>
+<tr><td>Moteur d'exécution</td><td>Orchestre l'exécution, gère boucles et parallélisme</td></tr>
+<tr><td>Couche d'extension</td><td>S'intègre avec LangChain et autres outils</td></tr>
+</table>
+
+<h2>2. Importance : Pourquoi utiliser LangGraph ?</h2>
+<div class="card">
+<p>LangGraph résout les limites de LangChain pour les workflows complexes :</p>
+<ul>
+<li>Boucles (répéter jusqu'à satisfaction)</li>
+<li>Branches conditionnelles</li>
+<li>Mémoire persistante</li>
+<li>Orchestration multi-agents</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Avantages</h3>
+<ul>
+<li>Contrôle total du flux d'exécution</li>
+<li>Gestion d'état centralisée</li>
+<li>Persistence et reprise</li>
+<li>Human-in-the-loop</li>
+<li>Support du pattern ReAct</li>
+</ul>
+</div>
+
+<h3>Résultats concrets</h3>
+<div class="card">
+<p>+37% de réussite sur tâches complexes</p>
+<p>Temps réduit de minutes à secondes sur systèmes multi-agents</p>
+<p>Amélioration industrielle : +42% efficacité, 0.3% erreurs</p>
+</div>
+
+<h2>3. Types de projets</h2>
+<div class="card"><h3>Agents autonomes multi-outils</h3><p>Ex: assistant voyage</p></div>
+<div class="card"><h3>Workflows avec boucles</h3><p>Ex: correcteur de code</p></div>
+<div class="card"><h3>Systèmes multi-agents</h3><p>Ex: diagnostic médical</p></div>
+<div class="card"><h3>Processus métier</h3><p>Ex: gestion commandes</p></div>
+<div class="card"><h3>Recherche scientifique</h3><p>Exploration d'hypothèses</p></div>
+
+<h2>4. Roadmap débutant</h2>
+
+<div class="card">
+<h3>Prérequis</h3>
+<ul>
+<li>Python 3.10+</li>
+<li>Clé API LLM</li>
+<li>Bases LangChain</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Installation</h3>
+<pre>pip install langgraph
+pip install langgraph langchain-openai
+pip install langchain-ollama</pre>
+</div>
+
+<div class="card">
+<h3>Concepts fondamentaux</h3>
+<table>
+<tr><th>Composant</th><th>Rôle</th></tr>
+<tr><td>State</td><td>Données partagées</td></tr>
+<tr><td>Node</td><td>Action</td></tr>
+<tr><td>Edge</td><td>Connexion</td></tr>
+<tr><td>Conditional Edge</td><td>Décision</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h3>Premier graphe</h3>
+<pre>graph = StateGraph(AgentState)
+graph.add_node("chatbot", chatbot_node)
+graph.add_edge(START, "chatbot")
+graph.add_edge("chatbot", END)</pre>
+</div>
+
+<div class="card">
+<h3>Conditions</h3>
+<pre>graph.add_conditional_edges("agent", should_continue)</pre>
+</div>
+
+<div class="card">
+<h3>Mémoire</h3>
+<pre>from langgraph.checkpoint.memory import MemorySaver
+memory = MemorySaver()</pre>
+</div>
+
+<div class="card">
+<h3>ReAct Agent</h3>
+<pre>from langgraph.prebuilt import create_react_agent</pre>
+</div>
+
+<h3>Parcours</h3>
+<pre>Semaine 1-2 : bases
+Semaine 3-4 : outils
+Semaine 5-6 : mémoire
+Semaine 7-8 : multi-agents</pre>
+
+<h3>Bonnes pratiques</h3>
+<div class="card">
+<ul>
+<li>State clair et typé</li>
+<li>Tester chaque node</li>
+<li>Limiter récursion</li>
+<li>Utiliser LangSmith</li>
+</ul>
+</div>
+
+<h2>5. Différences</h2>
+<table>
+<tr><th>Aspect</th><th>LangChain</th><th>LangGraph</th><th>LangSmith</th></tr>
+<tr><td>Nature</td><td>Framework</td><td>Orchestration graphe</td><td>Observabilité</td></tr>
+<tr><td>Structure</td><td>Linéaire</td><td>Graphes dynamiques</td><td>Dashboard</td></tr>
+<tr><td>Usage</td><td>Simple</td><td>Complexe</td><td>Monitoring</td></tr>
+</table>
+
+<h3>Fonctionnement ensemble</h3>
+<pre># LangChain : outils
+# LangGraph : orchestration
+# LangSmith : tracing</pre>
+
+<h2>Conclusion</h2>
+<div class="card">
+<p>LangGraph permet de créer des agents autonomes robustes en production.</p>
+<p>Stack : LangChain + LangGraph + LangSmith</p>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 - crée par Dedisson</p>
+</footer>
+
+</body>
+</html>
